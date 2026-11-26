@@ -24,6 +24,8 @@ Alpine.data("UserGraphs", () => ({
   },
 
   getCategoryBreakdown() {
+    // DCS fix: the template calls this before init() has loaded the solves
+    if (!this.solves || !this.solves.data) return [];
     const categories = [];
     const breakdown = {};
 

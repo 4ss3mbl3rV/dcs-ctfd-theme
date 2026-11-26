@@ -2231,3 +2231,22 @@ body > main {
 [lang="lo"] {
   line-height: 1.8;
 }
+
+// ---------- Pop-ups: vertically centred ----------
+// Same as Bootstrap's .modal-dialog-centered, applied to every modal
+// (challenge window, notifications, confirmations). Tall content still scrolls.
+.modal-dialog {
+  display: flex;
+  align-items: center;
+  min-height: calc(100% - var(--bs-modal-margin, 1.75rem) * 2);
+}
+
+.modal-dialog > .modal-content {
+  width: 100%;
+}
+
+@media (max-width: 575.98px) {
+  .modal-dialog {
+    min-height: calc(100% - 1rem);
+  }
+}

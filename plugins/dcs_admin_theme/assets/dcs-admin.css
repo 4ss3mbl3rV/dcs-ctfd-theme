@@ -588,28 +588,69 @@ label {
   border-bottom-color: var(--dcs-rule);
 }
 
+/* vertically centred pop-ups (Bootstrap 4's .modal-dialog-centered, for every modal) */
+.modal-dialog {
+  display: flex;
+  align-items: center;
+  min-height: calc(100% - 3.5rem);
+}
+
+.modal-dialog > .modal-content {
+  width: 100%;
+}
+
+@media (max-width: 575.98px) {
+  .modal-dialog {
+    min-height: calc(100% - 1rem);
+  }
+}
+
 .modal-footer {
   border-top-color: var(--dcs-rule);
 }
 
-/* ---------- Footer ---------- */
-/* hide the "Powered by CTFd" credit; the CTFd version number stays for admins */
-.footer a[href="https://ctfd.io"] {
-  display: none;
+/* ---------- Layout + footer ----------
+   CTFd's admin "sticky footer" is position:absolute with a fixed 60px height and
+   a 60px body margin, so the last element on a page (e.g. a Create button) sits
+   flush against it and footer text can be clipped. Replace it with a flex layout:
+   the footer always follows the content, with breathing room above it. */
+html {
+  min-height: 100%;
 }
 
-.footer br {
-  display: none;
+body {
+  margin-bottom: 0 !important;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body > main {
+  flex: 1 0 auto;
+  padding-bottom: 3rem;
 }
 
 .footer {
+  position: static !important;
+  height: auto !important;
+  z-index: auto !important;
+  flex-shrink: 0;
+  padding: 0.9rem 0 !important;
   border-top: 1px solid var(--dcs-rule);
+  background: var(--dcs-panel);
   font-size: 0.8125rem;
+  line-height: 1.5 !important;
 }
 
 .footer a,
 .footer .text-muted {
   color: var(--dcs-muted) !important;
+}
+
+/* hide the "Powered by CTFd" credit; the CTFd version number stays for admins */
+.footer a[href="https://ctfd.io"],
+.footer br {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
