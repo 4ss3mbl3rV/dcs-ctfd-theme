@@ -84,13 +84,20 @@
 
           <li class="nav-item">
             <a class="nav-link" href="{{ url_for('views.notifications') }}">
-              <span data-bs-toggle="tooltip" data-bs-placement="bottom" title="{% trans %}Notifications{% endtrans %}">
-                <i class="fas fa-bell d-none d-md-inline d-lg-none"></i>
-              </span>
-              <span class="d-sm-inline d-md-none d-lg-inline">
-                  <i class="fas fa-bell pe-1"></i>
+              {# icon only (tablet width) #}
+              <span class="d-none d-md-inline d-lg-none" data-bs-toggle="tooltip" data-bs-placement="bottom" title="{% trans %}Notifications{% endtrans %}">
+                <span class="dcs-bell">
+                  <i class="fas fa-bell"></i>
                   <span x-data x-show="$store.unread_count > 0" x-text="$store.unread_count" class="badge rounded-pill bg-danger badge-notification"></span>
-                  {% trans %}Notifications{% endtrans %}
+                </span>
+              </span>
+              {# icon + label #}
+              <span class="d-sm-inline d-md-none d-lg-inline">
+                <span class="dcs-bell">
+                  <i class="fas fa-bell"></i>
+                  <span x-data x-show="$store.unread_count > 0" x-text="$store.unread_count" class="badge rounded-pill bg-danger badge-notification"></span>
+                </span>
+                {% trans %}Notifications{% endtrans %}
               </span>
             </a>
           </li>

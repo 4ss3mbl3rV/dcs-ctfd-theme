@@ -2250,3 +2250,75 @@ body > main {
     min-height: calc(100% - 1rem);
   }
 }
+
+// ---------- Notification badge: pinned to the bell icon ----------
+// (core used vertical-align: top, which drifts to the top of the tall nav link)
+.dcs-bell {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+  margin-right: 0.45rem;
+  vertical-align: -0.1em;
+  transition: margin-right 0.2s ease;
+
+  .badge-notification {
+    position: absolute;
+    top: -0.55rem;
+    left: 100%;
+    transform: translateX(-45%); // badge centred on the bell's top-right corner
+    margin: 0;
+    min-width: 1.1rem;
+    height: 1.1rem;
+    padding: 0 0.28rem;
+    font-family: var(--dcs-mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    line-height: calc(1.1rem - 4px);
+    vertical-align: baseline;
+    color: #fff;
+    background: #e23a4f !important;
+    border: 2px solid var(--dcs-panel);
+    border-radius: 999px;
+
+    // soft ping ring (3 times) so a new notification gets noticed
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      border: 2px solid #e23a4f;
+      opacity: 0;
+      animation: dcs-ping 1.8s ease-out 3;
+      pointer-events: none;
+    }
+  }
+}
+
+// make room for the badge before the "Notifications" label only when it's shown
+.dcs-bell:has(.badge-notification:not([style*="none"])) {
+  margin-right: 1.05rem;
+}
+
+[data-bs-theme="dark"] .dcs-bell .badge-notification {
+  border-color: #070d18;
+  box-shadow: 0 0 10px rgba(255, 77, 109, 0.65);
+}
+
+@keyframes dcs-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  80%,
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dcs-bell .badge-notification::after {
+    animation: none;
+    display: none;
+  }
+}
