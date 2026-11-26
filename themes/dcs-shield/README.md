@@ -55,7 +55,7 @@ Then run `docker compose up -d`.
 
 > **Don't use CTFd's "Theme Color" picker with this theme.** It writes a `<style id="theme-color">` snippet into **Theme Header** that forces one flat colour on the navbar and page headers. The theme ignores that snippet, so the picker has no effect. If you used it before, you can delete the snippet from Theme Header to keep things tidy.
 
-> **Browser cache:** the theme's own scripts and the admin plugin's files carry a version tag (`?v=1.3.0`), so browsers pick up new files after an update. If a page still looks wrong straight after updating, press Ctrl+F5 once.
+> **Browser cache:** the theme's own scripts and the admin plugin's files carry a version tag (`?v=1.3.1`), so browsers pick up new files after an update. If a page still looks wrong straight after updating, press Ctrl+F5 once.
 
 > **When you *update* the theme with a rebuilt version, flush CTFd's cache.** CTFd caches each theme's asset manifest. If you skip the flush, pages can load unstyled or return 404s for the new CSS/JS files. A first install doesn't need this.
 > - Docker (Redis): `docker compose exec cache redis-cli FLUSHALL`, then `docker compose restart ctfd`
@@ -76,6 +76,7 @@ Then run `docker compose up -d`.
 | Page header tag | Small label above every page title | `DATA CYBER SHIELD // CTF` |
 | Footer organisation | Company name in the footer | `Data Cyber Shield Co., Ltd.` |
 | Footer slogan | Text after the company name | `Your Security, Our Priority` |
+| "Powered by CTFd" in the footer | Show or hide the CTFd credit (the admin plugin hides it in the admin footer) | Hidden |
 | Console intro after login | Turn the login animation on or off | On |
 | Header particles | Turn the particle network on page headers on or off | On |
 | Level bands | Highest points for Easy, Medium, Hard (anything above = Insane) | `100,250,400` |

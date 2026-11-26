@@ -16,7 +16,7 @@ from CTFd.plugins import (
 
 ASSETS = "/plugins/dcs_admin_theme/assets/"
 # bump on every release so browsers fetch the new files instead of cached ones
-VERSION = "1.3.0"
+VERSION = "1.3.1"
 
 
 def load(app):

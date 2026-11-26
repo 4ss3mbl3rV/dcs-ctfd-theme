@@ -593,6 +593,15 @@ label {
 }
 
 /* ---------- Footer ---------- */
+/* hide the "Powered by CTFd" credit; the CTFd version number stays for admins */
+.footer a[href="https://ctfd.io"] {
+  display: none;
+}
+
+.footer br {
+  display: none;
+}
+
 .footer {
   border-top: 1px solid var(--dcs-rule);
   font-size: 0.8125rem;
