@@ -1,0 +1,2233 @@
+// ==========================================================
+//  DCS Shield: CTFd theme for Data Cyber Shield
+//  Neon brand look (v1) + SOC-console structure (v2).
+//  Brand blue #1367D2 · light #F3F3F3
+// ==========================================================
+
+// ---------- Tokens ----------
+:root,
+[data-bs-theme="light"] {
+  --dcs-blue: #1367d2;
+  --dcs-blue-hover: #0f56b0;
+  --dcs-blue-text: #1367d2;
+  --dcs-blue-2: #2a8cff;
+  --dcs-cyan: #0a8fb0;
+  --dcs-soft: rgba(19, 103, 210, 0.07);
+
+  --dcs-bg: #f3f3f3;
+  --dcs-panel: #ffffff;
+  --dcs-panel-2: #f6f8fb;
+  --dcs-rule: #d6dde8;
+  --dcs-rule-soft: #e7ebf1;
+  --dcs-rule-strong: rgba(19, 103, 210, 0.35);
+  --dcs-text: #142033;
+  --dcs-muted: #5b6b85;
+  --dcs-faint: #8793a2;
+
+  --lvl-easy: #2e9e6b;
+  --lvl-medium: #b7860f;
+  --lvl-hard: #d06a22;
+  --lvl-insane: #c23a37;
+  --dcs-solved: #0fa974;
+  --dcs-solved-bg: rgba(15, 169, 116, 0.07);
+
+  --dcs-nav-bg: rgba(255, 255, 255, 0.86);
+  --dcs-grid: rgba(19, 103, 210, 0.05);
+  --dcs-card-shadow: 0 1px 2px rgba(16, 32, 64, 0.05), 0 6px 20px -12px rgba(16, 32, 64, 0.22);
+  --dcs-hover-shadow: 0 14px 34px -14px rgba(19, 103, 210, 0.45);
+  --dcs-stripe-glow: none;
+
+  --dcs-display: "Space Grotesk", "Noto Sans Lao Looped", "IBM Plex Sans", sans-serif;
+  --dcs-mono: "IBM Plex Mono", "Noto Sans Lao Looped", ui-monospace, monospace;
+  --dcs-nav-h: 3.5rem;
+}
+
+[data-bs-theme="dark"] {
+  --dcs-blue: #1367d2;
+  --dcs-blue-hover: #1b74e4;
+  --dcs-blue-text: #6fb0ff;
+  --dcs-blue-2: #3d9bff;
+  --dcs-cyan: #22d3ee;
+  --dcs-soft: rgba(61, 155, 255, 0.08);
+
+  --dcs-bg: #070d18;
+  --dcs-panel: #0d1626;
+  --dcs-panel-2: #111d31;
+  --dcs-rule: #1a2a44;
+  --dcs-rule-soft: #15233a;
+  --dcs-rule-strong: rgba(61, 155, 255, 0.45);
+  --dcs-text: #d7e2f2;
+  --dcs-muted: #8a9bb0;
+  --dcs-faint: #61738b;
+
+  --lvl-easy: #22e39b;
+  --lvl-medium: #ffc53d;
+  --lvl-hard: #ff8a3d;
+  --lvl-insane: #ff4d6d;
+  --dcs-solved: #22e39b;
+  --dcs-solved-bg: rgba(34, 227, 155, 0.06);
+
+  --dcs-nav-bg: rgba(7, 13, 24, 0.78);
+  --dcs-grid: rgba(61, 155, 255, 0.05);
+  --dcs-card-shadow: none;
+  --dcs-hover-shadow: 0 0 0 1px rgba(34, 211, 238, 0.55), 0 0 28px -4px rgba(34, 211, 238, 0.4),
+    0 0 60px -12px rgba(19, 103, 210, 0.6);
+  --dcs-stripe-glow: 0 0 10px var(--lvl);
+
+  --bs-body-bg: var(--dcs-bg);
+}
+
+// Level colour hook: any element with .lvl-* gets --lvl
+.lvl-easy {
+  --lvl: var(--lvl-easy);
+}
+.lvl-medium {
+  --lvl: var(--lvl-medium);
+}
+.lvl-hard {
+  --lvl: var(--lvl-hard);
+}
+.lvl-insane {
+  --lvl: var(--lvl-insane);
+}
+
+// ---------- Base ----------
+[x-cloak] {
+  display: none !important;
+}
+
+body {
+  background: var(--dcs-bg);
+  color: var(--dcs-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9375rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+// Faint grid behind every page
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(var(--dcs-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--dcs-grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 40%, transparent 100%);
+}
+
+[data-bs-theme="dark"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: radial-gradient(900px 500px at 8% -10%, rgba(19, 103, 210, 0.24), transparent 60%),
+    radial-gradient(700px 420px at 100% 10%, rgba(34, 211, 238, 0.09), transparent 60%);
+}
+
+// Flex sticky footer (core's absolute footer overlaps long pages)
+body > main {
+  flex: 1 0 auto;
+  padding-top: var(--dcs-nav-h) !important;
+  margin-bottom: 2.5rem !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: var(--dcs-display);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--dcs-text);
+}
+
+code,
+kbd,
+pre,
+.font-monospace,
+.text-monospace {
+  font-family: var(--dcs-mono) !important;
+}
+
+code {
+  color: inherit;
+  background: var(--dcs-panel-2);
+  border: 1px solid var(--dcs-rule-soft);
+  border-radius: 4px;
+  padding: 0.05rem 0.3rem;
+  font-size: 0.875em;
+}
+
+pre {
+  background: var(--dcs-panel-2);
+  border: 1px solid var(--dcs-rule-soft);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+
+  code {
+    border: 0;
+    padding: 0;
+    background: none;
+  }
+}
+
+a {
+  color: var(--dcs-blue-text);
+}
+
+hr {
+  border-color: var(--dcs-rule);
+  opacity: 1;
+}
+
+::selection {
+  background: rgba(34, 199, 232, 0.28);
+}
+
+:focus-visible {
+  outline: 2px solid var(--dcs-cyan);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--dcs-rule-strong) transparent;
+}
+
+// ---------- Navbar (glass + neon underline) ----------
+.dcs-navbar {
+  background: var(--dcs-nav-bg) !important;
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid var(--dcs-rule);
+  min-height: var(--dcs-nav-h);
+  padding-top: 0;
+  padding-bottom: 0;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--dcs-blue-2) 25%, var(--dcs-cyan) 55%, transparent);
+    opacity: 0.75;
+  }
+
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--dcs-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--dcs-text);
+    margin-right: 1.5rem;
+
+    img {
+      max-height: 32px;
+      width: auto;
+    }
+  }
+
+  .dcs-brand-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--dcs-cyan);
+    box-shadow: 0 0 10px var(--dcs-cyan);
+    animation: dcs-pulse 2.4s ease-in-out infinite;
+  }
+
+  .nav-link {
+    position: relative;
+    color: var(--dcs-muted);
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: var(--dcs-nav-h);
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+    transition: color 0.2s ease;
+
+    &:hover,
+    &:focus-visible,
+    &.active {
+      color: var(--dcs-text);
+    }
+  }
+
+  // Underline that unfolds from the centre on hover; stays open on the active page.
+  // (dropdown toggles keep Bootstrap's caret, which also uses ::after)
+  .nav-link:not(.dropdown-toggle)::after {
+    content: "";
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--dcs-blue-2), var(--dcs-cyan));
+    transform: scaleX(0);
+    transform-origin: center;
+    opacity: 0.85;
+    transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease;
+  }
+
+  .nav-link:not(.dropdown-toggle):hover::after,
+  .nav-link:not(.dropdown-toggle):focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .nav-link.active::after {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  // dropdown toggles: same unfolding line, drawn with a background instead of ::after
+  .nav-link.dropdown-toggle {
+    background-image: linear-gradient(90deg, var(--dcs-blue-2), var(--dcs-cyan));
+    background-repeat: no-repeat;
+    background-position: 50% 100%;
+    background-size: 0% 2px;
+    transition: background-size 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.2s ease;
+
+    &:hover,
+    &:focus-visible,
+    &.show {
+      background-size: calc(100% - 1.5rem) 2px;
+    }
+  }
+
+  .navbar-toggler {
+    border-color: var(--dcs-rule);
+    padding: 0.25rem 0.5rem;
+  }
+
+  .dropdown-menu {
+    border-color: var(--dcs-rule);
+    box-shadow: 0 10px 30px -12px rgba(5, 12, 24, 0.4);
+  }
+
+  .dropdown-item {
+    cursor: pointer;
+  }
+
+  @media (max-width: 767.98px) {
+    .nav-link {
+      line-height: 2.5rem;
+    }
+
+    .nav-link:not(.dropdown-toggle)::after {
+      left: 0;
+      right: auto;
+      top: 0.6rem;
+      bottom: 0.6rem;
+      width: 2px;
+      height: auto;
+      transform: scaleY(0);
+    }
+
+    .nav-link:not(.dropdown-toggle):hover::after,
+    .nav-link.active::after {
+      transform: scaleY(1);
+    }
+
+    .nav-link.dropdown-toggle {
+      background-image: none;
+    }
+  }
+}
+
+[data-bs-theme="dark"] .dcs-navbar .nav-link::after {
+  box-shadow: 0 0 10px var(--dcs-cyan);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dcs-navbar .nav-link::after,
+  .dcs-navbar .nav-link.dropdown-toggle {
+    transition: none !important;
+  }
+}
+
+.dcs-logo-dark {
+  display: none;
+}
+[data-bs-theme="dark"] {
+  .dcs-logo-light.has-dark-variant {
+    display: none;
+  }
+  .dcs-logo-dark {
+    display: inline-block;
+  }
+}
+
+@keyframes dcs-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+// ---------- Page header (core "jumbotron"): v1 colour, v2 layout ----------
+.jumbotron {
+  position: relative;
+  overflow: hidden;
+  padding: 2.25rem 0 2rem !important;
+  margin-bottom: 2rem;
+  text-align: left;
+  color: #fff;
+  background: radial-gradient(600px 220px at 10% 0%, rgba(42, 140, 255, 0.55), transparent 70%),
+    radial-gradient(500px 200px at 95% 100%, rgba(15, 181, 214, 0.4), transparent 70%),
+    linear-gradient(120deg, #0a3f8a 0%, #1367d2 60%, #0d4fae 100%);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: linear-gradient(90deg, #000 30%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+
+    &::before {
+      content: var(--dcs-eyebrow, "DATA CYBER SHIELD // CTF");
+      display: block;
+      margin-bottom: 0.5rem;
+      font-family: var(--dcs-mono);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      color: #bfe3ff;
+    }
+  }
+
+  h1 {
+    font-size: clamp(1.75rem, 3.5vw, 2.3rem);
+    font-weight: 700;
+    margin: 0;
+    color: #fff;
+  }
+
+  h2,
+  h3,
+  h4,
+  p,
+  small,
+  .text-muted {
+    color: rgba(255, 255, 255, 0.82) !important;
+  }
+
+  h2,
+  h3 {
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin: 0.35rem 0 0;
+  }
+
+  a:not(.btn) {
+    color: #cfe9ff;
+  }
+
+  .text-center {
+    text-align: left !important;
+  }
+
+  .justify-content-center {
+    justify-content: flex-start !important;
+  }
+}
+
+[data-bs-theme="dark"] .jumbotron {
+  background: radial-gradient(700px 240px at 15% 0%, rgba(19, 103, 210, 0.4), transparent 75%),
+    linear-gradient(180deg, rgba(13, 22, 38, 0.95), rgba(7, 13, 24, 0.4));
+  border-bottom: 1px solid var(--dcs-rule);
+
+  &::before {
+    background-image: linear-gradient(rgba(61, 155, 255, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(61, 155, 255, 0.08) 1px, transparent 1px);
+  }
+
+  .container::before {
+    color: var(--dcs-cyan);
+    text-shadow: 0 0 12px rgba(34, 211, 238, 0.55);
+  }
+
+  h1 {
+    text-shadow: 0 0 18px rgba(61, 155, 255, 0.7), 0 0 40px rgba(34, 211, 238, 0.25);
+  }
+}
+
+// ---------- Challenge board: toolbar ----------
+.dcs-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.dcs-stats {
+  display: flex;
+  gap: 1.75rem;
+  color: var(--dcs-muted);
+  font-size: 0.875rem;
+
+  strong {
+    font-family: var(--dcs-mono);
+    font-weight: 500;
+    font-size: 1.2rem;
+    color: var(--dcs-text);
+    margin-right: 0.3rem;
+  }
+}
+
+.dcs-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  input[type="search"] {
+    width: 15rem;
+    padding: 0.4rem 0.7rem !important;
+    font-size: 0.875rem;
+  }
+
+  .form-check {
+    margin: 0;
+    white-space: nowrap;
+    font-size: 0.875rem;
+    color: var(--dcs-muted);
+  }
+
+  .form-check-label {
+    font-weight: 400;
+  }
+}
+
+.dcs-view-switch {
+  display: inline-flex;
+  border: 1px solid var(--dcs-rule);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--dcs-panel);
+
+  button {
+    appearance: none;
+    border: 0;
+    background: none;
+    color: var(--dcs-muted);
+    padding: 0.4rem 0.7rem;
+    line-height: 1;
+
+    + button {
+      border-left: 1px solid var(--dcs-rule);
+    }
+
+    &:hover {
+      color: var(--dcs-text);
+    }
+
+    &.active {
+      background: var(--dcs-blue);
+      color: #fff;
+    }
+  }
+}
+
+.dcs-empty {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--dcs-muted);
+  margin: 0;
+}
+
+// ---------- Level chip (cards, list, modal) ----------
+.dcs-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--dcs-text);
+
+  &::before {
+    content: "";
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 2px;
+    background: var(--lvl);
+    box-shadow: var(--dcs-stripe-glow);
+  }
+}
+
+// ---------- Cards view ----------
+.dcs-category {
+  margin-bottom: 2.25rem;
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+
+  h3 {
+    margin: 0;
+    font-family: var(--dcs-mono);
+    font-weight: 500;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    color: var(--dcs-text);
+    white-space: nowrap;
+
+    &::before {
+      content: "//";
+      margin-right: 0.55rem;
+      color: var(--dcs-cyan);
+    }
+  }
+
+  .dcs-category-count {
+    font-family: var(--dcs-mono);
+    font-size: 0.8125rem;
+    color: var(--dcs-faint);
+  }
+
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--dcs-rule-strong), transparent);
+  }
+}
+
+.dcs-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 8.25rem;
+  padding: 0.9rem 1rem 0.85rem 1.25rem;
+  text-align: left;
+  color: var(--dcs-text);
+  background: var(--dcs-panel);
+  border: 1px solid var(--dcs-rule);
+  border-radius: 10px;
+  box-shadow: var(--dcs-card-shadow);
+  overflow: hidden;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+
+  // level stripe
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--lvl);
+    box-shadow: var(--dcs-stripe-glow);
+  }
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--dcs-rule-strong);
+    box-shadow: var(--dcs-hover-shadow);
+  }
+
+  .dcs-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 1.5rem;
+  }
+
+  .dcs-card-id {
+    font-family: var(--dcs-mono);
+    font-size: 0.78rem;
+    color: var(--dcs-faint);
+  }
+
+  .dcs-card-check {
+    display: grid;
+    place-items: center;
+    width: 1.45rem;
+    height: 1.45rem;
+    border-radius: 50%;
+    font-size: 0.68rem;
+    color: #04140d;
+    background: var(--dcs-solved);
+  }
+
+  .dcs-card-name {
+    font-family: var(--dcs-display);
+    font-weight: 600;
+    font-size: 1.06rem;
+    line-height: 1.3;
+    margin: 0.35rem 0 1rem;
+    overflow-wrap: anywhere;
+  }
+
+  .dcs-card-foot {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .dcs-card-solves {
+    font-family: var(--dcs-mono);
+    font-size: 0.78rem;
+    color: var(--dcs-faint);
+
+    i {
+      margin-right: 0.3rem;
+      font-size: 0.7rem;
+    }
+  }
+
+  .dcs-card-pts {
+    margin-left: auto;
+    font-family: var(--dcs-mono);
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--dcs-blue-text);
+
+    small {
+      font-size: 0.7rem;
+      color: var(--dcs-faint);
+      margin-left: 0.25rem;
+    }
+  }
+
+  // Solved: green tint + check, open work stays bright
+  &.is-solved {
+    background: linear-gradient(180deg, var(--dcs-solved-bg), transparent 70%), var(--dcs-panel);
+    border-color: color-mix(in srgb, var(--dcs-solved) 40%, var(--dcs-rule));
+
+    .dcs-card-name {
+      color: var(--dcs-muted);
+    }
+
+    .dcs-card-pts {
+      color: var(--dcs-solved);
+    }
+  }
+}
+
+[data-bs-theme="dark"] .dcs-card .dcs-card-check {
+  box-shadow: 0 0 12px rgba(34, 227, 155, 0.6);
+}
+
+// ---------- List view ----------
+.dcs-queue {
+  background: var(--dcs-panel);
+  border: 1px solid var(--dcs-rule);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--dcs-card-shadow);
+}
+
+.dcs-queue-table {
+  margin: 0;
+  font-size: 0.9rem;
+  --bs-table-bg: transparent;
+  --bs-table-border-color: var(--dcs-rule-soft);
+  color: var(--dcs-text);
+
+  tr > td,
+  tr > th,
+  tr > :not(:first-child) {
+    padding: 0.6rem 0.75rem;
+    vertical-align: middle;
+    text-align: left;
+  }
+
+  tr > .text-end {
+    text-align: right !important;
+  }
+
+  thead th {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--dcs-muted);
+    background: var(--dcs-panel-2);
+    border-bottom: 1px solid var(--dcs-rule);
+    white-space: nowrap;
+  }
+
+  .col-id {
+    width: 5.5rem;
+    padding-left: 1.15rem !important;
+  }
+  .col-lvl {
+    width: 8rem;
+  }
+  .col-pts,
+  .col-solves {
+    width: 6rem;
+  }
+  .col-status {
+    width: 7rem;
+  }
+
+  .mono {
+    font-family: var(--dcs-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dcs-group th {
+    background: var(--dcs-bg);
+    border-top: 1px solid var(--dcs-rule);
+    border-bottom: 1px solid var(--dcs-rule);
+    font-family: var(--dcs-mono);
+    font-weight: 500;
+    font-size: 0.875rem;
+    letter-spacing: 0.5px;
+    padding-left: 1.15rem !important;
+
+    > span:first-child::before {
+      content: "//";
+      margin-right: 0.5rem;
+      color: var(--dcs-cyan);
+    }
+  }
+
+  tbody:first-of-type .dcs-group th {
+    border-top: 0;
+  }
+
+  .dcs-group-count {
+    font-weight: 400;
+    color: var(--dcs-faint);
+    margin-left: 0.5rem;
+  }
+}
+
+.dcs-row {
+  cursor: pointer;
+
+  > td:first-child {
+    box-shadow: inset 4px 0 0 var(--lvl);
+    color: var(--dcs-faint);
+  }
+
+  &:hover > * {
+    background: var(--dcs-soft);
+  }
+
+  .col-solves {
+    color: var(--dcs-muted);
+  }
+
+  .col-pts {
+    color: var(--dcs-blue-text);
+  }
+}
+
+[data-bs-theme="dark"] .dcs-queue {
+  box-shadow: 0 0 0 1px rgba(61, 155, 255, 0.08), 0 0 50px -26px rgba(19, 103, 210, 0.8);
+}
+
+[data-bs-theme="dark"] .dcs-row {
+  > td:first-child {
+    box-shadow: inset 4px 0 0 var(--lvl), inset 10px 0 14px -10px var(--lvl);
+  }
+
+  .col-pts {
+    text-shadow: 0 0 10px rgba(61, 155, 255, 0.45);
+  }
+
+  &:hover > * {
+    background: rgba(61, 155, 255, 0.07);
+  }
+
+  &:hover .dcs-row-link {
+    color: #fff;
+    text-shadow: 0 0 12px rgba(61, 155, 255, 0.7);
+  }
+}
+
+.dcs-row-link {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 500;
+  color: var(--dcs-text);
+  text-align: left;
+
+  &:hover {
+    color: var(--dcs-blue-text);
+  }
+}
+
+.dcs-status {
+  font-size: 0.8125rem;
+  color: var(--dcs-muted);
+}
+
+.dcs-row.is-solved {
+  [data-bs-theme="dark"] .dcs-queue {
+  box-shadow: 0 0 0 1px rgba(61, 155, 255, 0.08), 0 0 50px -26px rgba(19, 103, 210, 0.8);
+}
+
+[data-bs-theme="dark"] .dcs-row {
+  > td:first-child {
+    box-shadow: inset 4px 0 0 var(--lvl), inset 10px 0 14px -10px var(--lvl);
+  }
+
+  .col-pts {
+    text-shadow: 0 0 10px rgba(61, 155, 255, 0.45);
+  }
+
+  &:hover > * {
+    background: rgba(61, 155, 255, 0.07);
+  }
+
+  &:hover .dcs-row-link {
+    color: #fff;
+    text-shadow: 0 0 12px rgba(61, 155, 255, 0.7);
+  }
+}
+
+.dcs-row-link {
+    color: var(--dcs-muted);
+    font-weight: 400;
+  }
+
+  .col-pts {
+    color: var(--dcs-solved);
+  }
+
+  .dcs-status {
+    color: var(--dcs-solved);
+    font-weight: 500;
+
+    &::before {
+      content: "\f00c";
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      font-size: 0.7rem;
+      margin-right: 0.35rem;
+    }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .dcs-queue-table .col-id,
+  .dcs-queue-table .col-solves {
+    display: none;
+  }
+  .dcs-queue-table .col-name {
+    padding-left: 1.15rem !important;
+  }
+  .dcs-row > .col-name {
+    box-shadow: inset 4px 0 0 var(--lvl);
+  }
+  .dcs-controls {
+    width: 100%;
+    flex-wrap: wrap;
+
+    input[type="search"] {
+      flex: 1 1 100%;
+      width: auto;
+    }
+  }
+}
+
+@media (max-width: 575.98px) {
+  .dcs-queue-table .col-status {
+    display: none;
+  }
+}
+
+// ---------- Challenge window ----------
+.modal-content {
+  background: var(--dcs-panel);
+  border: 1px solid var(--dcs-rule);
+  border-radius: 12px;
+  box-shadow: 0 30px 80px -20px rgba(5, 12, 22, 0.45);
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    display: block;
+    height: 3px;
+    background: linear-gradient(90deg, var(--dcs-blue), var(--dcs-blue-2), var(--dcs-cyan));
+  }
+}
+
+[data-bs-theme="dark"] .modal-content {
+  box-shadow: 0 0 0 1px rgba(61, 155, 255, 0.18), 0 0 60px -12px rgba(19, 103, 210, 0.55),
+    0 30px 80px -20px rgba(0, 0, 0, 0.8);
+}
+
+.modal-backdrop.show {
+  opacity: 0.65;
+}
+
+.modal-body {
+  .challenge-name {
+    font-size: 1.55rem;
+    font-weight: 700;
+    text-align: left !important;
+    padding-top: 1.25rem !important;
+    margin-bottom: 0.35rem;
+  }
+
+  .challenge-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.25rem;
+    color: var(--dcs-muted);
+    font-size: 0.875rem;
+    margin-bottom: 0.9rem;
+
+    .challenge-value {
+      font-family: var(--dcs-mono);
+      font-weight: 500;
+      color: var(--dcs-blue-text);
+    }
+  }
+
+  .challenge-tags,
+  .challenge-attribution,
+  .challenge-ratings {
+    text-align: left !important;
+  }
+
+  .challenge-tags {
+    padding-top: 0 !important;
+  }
+
+  .challenge-ratings {
+    margin-bottom: 1rem;
+  }
+
+  .challenge-tag {
+    background: var(--dcs-panel-2) !important;
+    color: var(--dcs-muted) !important;
+    border: 1px solid var(--dcs-rule);
+    font-family: var(--dcs-mono);
+    font-weight: 400;
+    border-radius: 4px;
+  }
+
+  .challenge-desc {
+    display: block;
+    line-height: 1.65;
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--dcs-rule-soft);
+  }
+
+  #challenge-input,
+  .challenge-input {
+    font-family: var(--dcs-mono);
+  }
+}
+
+.nav-tabs {
+  border-bottom-color: var(--dcs-rule);
+
+  .nav-link {
+    color: var(--dcs-muted);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    padding: 0.5rem 0.25rem;
+    margin-right: 1.25rem;
+
+    &:hover {
+      color: var(--dcs-text);
+    }
+
+    &.active {
+      color: var(--dcs-text);
+      background: none;
+      border-bottom-color: var(--dcs-cyan);
+    }
+  }
+}
+
+// ---------- Buttons ----------
+.btn {
+  font-weight: 600;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--dcs-blue);
+  --bs-btn-border-color: var(--dcs-blue);
+  --bs-btn-hover-bg: var(--dcs-blue-hover);
+  --bs-btn-hover-border-color: var(--dcs-blue-hover);
+  --bs-btn-active-bg: var(--dcs-blue-hover);
+  --bs-btn-active-border-color: var(--dcs-blue-hover);
+  background-image: linear-gradient(135deg, #1367d2 0%, #2a8cff 100%);
+  border: 0;
+  box-shadow: 0 6px 18px -8px rgba(19, 103, 210, 0.9);
+
+  &:hover,
+  &:focus-visible {
+    background-image: linear-gradient(135deg, #0f56b0 0%, #1367d2 100%);
+  }
+}
+
+[data-bs-theme="dark"] .btn-primary:hover,
+[data-bs-theme="dark"] .btn-primary:focus-visible {
+  background-image: linear-gradient(135deg, #1367d2 0%, #2a8cff 100%);
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.55), 0 0 22px -2px rgba(34, 211, 238, 0.55);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--dcs-blue-text);
+  --bs-btn-border-color: var(--dcs-rule-strong);
+  --bs-btn-hover-bg: var(--dcs-soft);
+  --bs-btn-hover-color: var(--dcs-blue-text);
+  --bs-btn-hover-border-color: var(--dcs-blue-text);
+}
+
+.btn-outline-secondary,
+[data-bs-theme="dark"] .btn-outline-secondary {
+  --bs-btn-color: var(--dcs-text);
+  --bs-btn-border-color: var(--dcs-rule);
+  --bs-btn-hover-bg: var(--dcs-panel-2);
+  --bs-btn-hover-color: var(--dcs-text);
+  --bs-btn-hover-border-color: var(--dcs-rule-strong);
+}
+
+[data-bs-theme="dark"] .btn-secondary,
+[data-bs-theme="dark"] .btn-dark {
+  --bs-btn-bg: var(--dcs-panel-2);
+  --bs-btn-border-color: var(--dcs-rule);
+  --bs-btn-color: var(--dcs-text);
+  --bs-btn-hover-bg: #172742;
+  --bs-btn-hover-border-color: var(--dcs-rule-strong);
+  --bs-btn-hover-color: #fff;
+}
+
+// ---------- Forms ----------
+.form-control,
+.form-select {
+  background-color: var(--dcs-panel);
+  border-color: var(--dcs-rule);
+  color: var(--dcs-text);
+
+  &::placeholder {
+    color: var(--dcs-faint);
+  }
+
+  &:focus {
+    background-color: var(--dcs-panel);
+    color: var(--dcs-text);
+    border-color: var(--dcs-cyan);
+    box-shadow: 0 0 0 3px rgba(34, 199, 232, 0.2);
+  }
+}
+
+[data-bs-theme="dark"] .form-control:focus,
+[data-bs-theme="dark"] .form-select:focus {
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.16), 0 0 16px -4px rgba(34, 211, 238, 0.55);
+}
+
+.form-label,
+label {
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.form-check-input:checked {
+  background-color: var(--dcs-blue);
+  border-color: var(--dcs-blue);
+}
+
+.dcs-auth-card {
+  background: var(--dcs-panel);
+  border: 1px solid var(--dcs-rule);
+  border-radius: 12px;
+  padding: 1.9rem 1.6rem;
+  margin-bottom: 3rem;
+  box-shadow: var(--dcs-card-shadow);
+}
+
+[data-bs-theme="dark"] .dcs-auth-card {
+  box-shadow: 0 0 0 1px rgba(61, 155, 255, 0.1), 0 0 50px -22px rgba(19, 103, 210, 0.7);
+}
+
+// ---------- Tables (scoreboard, users, profiles) ----------
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: transparent;
+  --bs-table-hover-bg: var(--dcs-soft);
+  --bs-table-border-color: var(--dcs-rule-soft);
+  color: var(--dcs-text);
+
+  thead th,
+  thead td {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--dcs-muted);
+    border-bottom: 1px solid var(--dcs-rule);
+  }
+}
+
+#scoreboard .table {
+  background: var(--dcs-panel);
+  border: 1px solid var(--dcs-rule);
+  border-radius: 10px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  box-shadow: var(--dcs-card-shadow);
+
+  thead th {
+    background: var(--dcs-panel-2);
+  }
+
+  tbody th[scope="row"] {
+    font-family: var(--dcs-mono);
+    font-weight: 500;
+    color: var(--dcs-faint);
+    width: 5rem;
+  }
+
+  // podium
+  tbody tr:nth-of-type(1) th[scope="row"] {
+    color: #e0a90f;
+  }
+  tbody tr:nth-of-type(2) th[scope="row"] {
+    color: #8e9bb0;
+  }
+  tbody tr:nth-of-type(3) th[scope="row"] {
+    color: #c87533;
+  }
+
+  tbody td:last-child {
+    font-family: var(--dcs-mono);
+    font-weight: 500;
+    color: var(--dcs-blue-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+}
+
+[data-bs-theme="dark"] #scoreboard .table {
+  tbody tr:nth-of-type(1) th[scope="row"] {
+    color: #f5c542;
+    text-shadow: 0 0 10px rgba(245, 197, 66, 0.55);
+  }
+  tbody tr:nth-of-type(2) th[scope="row"] {
+    color: #c9d3e3;
+  }
+  tbody tr:nth-of-type(3) th[scope="row"] {
+    color: #e08b4f;
+  }
+}
+
+// ---------- Segmented controls ----------
+.nav-pills {
+  gap: 0;
+  border: 1px solid var(--dcs-rule);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--dcs-panel);
+
+  .nav-link {
+    border-radius: 0;
+    color: var(--dcs-muted);
+    font-size: 0.875rem;
+    border-right: 1px solid var(--dcs-rule);
+
+    &:last-child {
+      border-right: 0;
+    }
+
+    &.active {
+      background: var(--dcs-blue);
+      color: #fff;
+    }
+  }
+}
+
+.nav-pills.flex-column {
+  border: 0;
+  background: none;
+
+  .nav-link {
+    border-right: 0;
+    border-left: 2px solid transparent;
+
+    &.active {
+      background: none;
+      color: var(--dcs-text);
+      border-left-color: var(--dcs-cyan);
+    }
+  }
+}
+
+// ---------- Misc ----------
+.card,
+.list-group-item {
+  background: var(--dcs-panel);
+  border-color: var(--dcs-rule);
+}
+
+.card {
+  border-radius: 10px;
+}
+
+.dropdown-menu {
+  background: var(--dcs-panel);
+  border-color: var(--dcs-rule);
+}
+
+.dropdown-item.bg-primary {
+  background: var(--dcs-blue) !important;
+}
+
+.badge.bg-secondary {
+  background: var(--dcs-panel-2) !important;
+  color: var(--dcs-muted) !important;
+  border: 1px solid var(--dcs-rule);
+  font-weight: 500;
+}
+
+.progress {
+  background: var(--dcs-panel-2);
+  border-radius: 999px;
+}
+
+.progress-bar:not([style*="background"]) {
+  background-image: linear-gradient(90deg, var(--dcs-blue), var(--dcs-cyan));
+}
+
+.pagination {
+  --bs-pagination-bg: var(--dcs-panel);
+  --bs-pagination-border-color: var(--dcs-rule);
+  --bs-pagination-active-bg: var(--dcs-blue);
+  --bs-pagination-active-border-color: var(--dcs-blue);
+  --bs-pagination-color: var(--dcs-blue-text);
+}
+
+// ---------- Home page (index-page.html) ----------
+.dcs-hero {
+  text-align: center;
+  padding: 4.5rem 1rem 2.75rem;
+
+  .dcs-hero-logo {
+    max-width: 240px;
+    width: 60%;
+    margin-bottom: 1.75rem;
+  }
+
+  .dcs-hero-kicker {
+    display: inline-block;
+    margin-bottom: 1.1rem;
+    padding: 0.3rem 0.85rem;
+    font-family: var(--dcs-mono);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--dcs-cyan);
+    border: 1px solid color-mix(in srgb, var(--dcs-cyan) 45%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--dcs-cyan) 7%, transparent);
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.08;
+    margin-bottom: 1rem;
+  }
+
+  .lead {
+    max-width: 640px;
+    margin: 0 auto;
+    color: var(--dcs-muted);
+    font-size: 1.08rem;
+  }
+
+  p[lang="lo"] {
+    max-width: 600px;
+    margin: 0.6rem auto 0;
+    color: var(--dcs-muted);
+    line-height: 1.8;
+  }
+
+  .dcs-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 1.9rem;
+
+    .btn {
+      padding: 0.7rem 1.5rem;
+    }
+  }
+}
+
+[data-bs-theme="dark"] .dcs-hero h1 {
+  text-shadow: 0 0 30px rgba(61, 155, 255, 0.35);
+}
+
+.dcs-brief {
+  max-width: 760px;
+  margin: 0 auto 3rem;
+  background: var(--dcs-panel);
+  border: 1px solid var(--dcs-rule);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--dcs-card-shadow);
+
+  h2 {
+    font-size: 0.95rem;
+    font-family: var(--dcs-mono);
+    font-weight: 500;
+    margin: 0;
+    padding: 0.8rem 1.2rem;
+    border-bottom: 1px solid var(--dcs-rule);
+    background: var(--dcs-panel-2);
+
+    &::before {
+      content: "//";
+      margin-right: 0.5rem;
+      color: var(--dcs-cyan);
+    }
+  }
+
+  .dcs-brief-body {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+  }
+
+  dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    align-content: start;
+  }
+
+  dt,
+  dd {
+    margin: 0;
+    padding: 0.6rem 1.2rem;
+    border-bottom: 1px solid var(--dcs-rule-soft);
+    font-size: 0.9rem;
+  }
+
+  dt {
+    font-weight: 400;
+    color: var(--dcs-muted);
+  }
+
+  dl > :nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .dcs-brief-rules {
+    border-left: 1px solid var(--dcs-rule);
+    padding: 0.85rem 1.2rem;
+    font-size: 0.9rem;
+
+    h3 {
+      font-size: 0.9rem;
+      font-family: inherit;
+      margin-bottom: 0.5rem;
+    }
+
+    ol {
+      margin: 0;
+      padding-left: 1.1rem;
+      line-height: 1.65;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    .dcs-brief-body {
+      grid-template-columns: 1fr;
+    }
+    .dcs-brief-rules {
+      border-left: 0;
+      border-top: 1px solid var(--dcs-rule);
+    }
+  }
+}
+
+[data-bs-theme="dark"] .dcs-brief {
+  box-shadow: 0 0 0 1px rgba(61, 155, 255, 0.08), 0 0 50px -24px rgba(19, 103, 210, 0.7);
+}
+
+// ---------- Footer ----------
+.footer {
+  position: static !important;
+  height: auto !important;
+  line-height: 1.5 !important;
+  z-index: auto !important;
+  flex-shrink: 0;
+  border-top: 1px solid var(--dcs-rule);
+  background: transparent;
+  padding: 1.1rem 0 !important;
+  font-size: 0.8125rem;
+  color: var(--dcs-muted);
+
+  .dcs-footer-org {
+    font-family: var(--dcs-display);
+    color: var(--dcs-text);
+    font-weight: 600;
+  }
+
+  .dcs-footer-slogan {
+    color: var(--dcs-cyan);
+    margin-left: 0.5rem;
+  }
+
+  a,
+  small,
+  .text-muted {
+    color: var(--dcs-muted) !important;
+    font-size: 0.8125rem;
+  }
+}
+
+// ---------- Error pages ----------
+.dcs-error-code {
+  font-family: var(--dcs-mono);
+  font-size: clamp(3.5rem, 11vw, 6.5rem);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--dcs-blue-text);
+  margin-bottom: 0.5rem;
+}
+
+[data-bs-theme="dark"] .dcs-error-code {
+  text-shadow: 0 0 24px rgba(61, 155, 255, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dcs-brand-dot {
+    animation: none !important;
+  }
+  .dcs-card {
+    transition: none;
+  }
+}
+
+// ---------- Post-login console intro (assets/dcs/dcs.js) ----------
+html.dcs-booting,
+html.dcs-booting body {
+  background: #050a14 !important;
+}
+
+html.dcs-booting body > *:not(.dcs-boot) {
+  visibility: hidden;
+}
+
+.dcs-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: radial-gradient(800px 420px at 50% 30%, rgba(19, 103, 210, 0.28), transparent 70%), #050a14;
+  color: #cfe0f5;
+  font-family: var(--dcs-mono);
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(61, 155, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(61, 155, 255, 0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 100%);
+    pointer-events: none;
+  }
+
+  // faint CRT scanlines
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
+    pointer-events: none;
+  }
+
+  &.is-done {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.dcs-boot-panel {
+  position: relative;
+  z-index: 1;
+  width: min(640px, 100%);
+  background: rgba(13, 22, 38, 0.92);
+  border: 1px solid rgba(61, 155, 255, 0.35);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.08), 0 0 60px -12px rgba(19, 103, 210, 0.75);
+  overflow: hidden;
+  animation: dcs-boot-in 0.35s ease-out both;
+}
+
+.dcs-boot-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1.1rem;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: #22d3ee;
+  border-bottom: 1px solid rgba(61, 155, 255, 0.2);
+  background: rgba(17, 29, 49, 0.9);
+  text-shadow: 0 0 10px rgba(34, 211, 238, 0.6);
+}
+
+.dcs-boot-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 10px #22d3ee;
+  animation: dcs-pulse 1.2s ease-in-out infinite;
+}
+
+.dcs-boot-log {
+  min-height: 15rem;
+  padding: 1rem 1.1rem 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.85;
+}
+
+.dcs-boot-line {
+  display: flex;
+  gap: 0.75rem;
+  animation: dcs-boot-line 0.22s ease-out both;
+}
+
+.dcs-boot-tag {
+  color: #22e39b;
+  text-shadow: 0 0 8px rgba(34, 227, 155, 0.6);
+  white-space: pre;
+
+  &.is-init {
+    color: #3d9bff;
+    text-shadow: 0 0 8px rgba(61, 155, 255, 0.7);
+  }
+}
+
+.dcs-boot-text {
+  color: #cfe0f5;
+}
+
+.dcs-boot-granted {
+  margin-top: 0.6rem;
+  font-family: var(--dcs-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #fff;
+  text-shadow: 0 0 14px rgba(61, 155, 255, 0.9), 0 0 32px rgba(34, 211, 238, 0.45);
+  animation: dcs-boot-line 0.3s ease-out both;
+
+  .dcs-boot-welcome {
+    display: block;
+    font-family: var(--dcs-mono);
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: #8fb4dc;
+    text-shadow: none;
+  }
+}
+
+.dcs-boot-bar {
+  height: 3px;
+  margin: 0.5rem 1.1rem 0;
+  background: rgba(61, 155, 255, 0.15);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.dcs-boot-fill {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #1367d2, #22d3ee);
+  box-shadow: 0 0 12px #22d3ee;
+  transition: width 0.3s ease;
+}
+
+.dcs-boot-foot {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.55rem 1.1rem 0.8rem;
+  font-size: 0.75rem;
+  color: #61738b;
+}
+
+.dcs-boot-pct {
+  color: #22d3ee;
+}
+
+@keyframes dcs-boot-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dcs-boot-line {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dcs-boot-panel,
+  .dcs-boot-line,
+  .dcs-boot-granted,
+  .dcs-boot-dot {
+    animation: none !important;
+  }
+}
+
+// ---------- Guard against CTFd's "Theme Color" picker ----------
+// Admin → Config → Theme → Theme Color injects
+//   .navbar{background-color: var(--theme-color) !important}
+//   .jumbotron{background-color: var(--theme-color) !important}
+// which flattens this theme's glass navbar and neon headers. Higher-specificity
+// !important rules here win, so the brand look stays intact.
+html body .dcs-navbar.navbar {
+  background-color: transparent !important;
+  background-image: none !important;
+  background: var(--dcs-nav-bg) !important;
+}
+
+html body .jumbotron {
+  background-color: transparent !important;
+}
+
+[data-bs-theme="dark"] body .jumbotron {
+  background-color: #0b1423 !important;
+}
+
+// ---------- Alerts (CTF paused / ended / not started, form errors) ----------
+.alert {
+  position: relative;
+  text-align: left !important;
+  border-radius: 8px;
+  border: 1px solid var(--dcs-rule);
+  border-left-width: 3px;
+  background: var(--dcs-panel);
+  color: var(--dcs-text);
+  padding: 0.8rem 2.75rem 0.8rem 2.6rem;
+  font-size: 0.9rem;
+
+  &::before {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    left: 0.95rem;
+    top: 0.8rem;
+  }
+
+  .btn-close {
+    padding: 1rem 1rem;
+    filter: none;
+    opacity: 0.5;
+  }
+}
+
+.alert-info {
+  border-left-color: var(--dcs-cyan);
+
+  &::before {
+    content: "\f05a";
+    color: var(--dcs-cyan);
+  }
+}
+
+.alert-danger {
+  border-left-color: var(--lvl-insane);
+
+  &::before {
+    content: "\f071";
+    color: var(--lvl-insane);
+  }
+}
+
+.alert-success {
+  border-left-color: var(--dcs-solved);
+
+  &::before {
+    content: "\f00c";
+    color: var(--dcs-solved);
+  }
+}
+
+.alert-warning {
+  border-left-color: var(--lvl-medium);
+
+  &::before {
+    content: "\f06a";
+    color: var(--lvl-medium);
+  }
+}
+
+[data-bs-theme="dark"] .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+// ---------- Standby panel (event not started) ----------
+.dcs-standby {
+  max-width: 720px;
+  margin: 1rem auto 2rem;
+  background: var(--dcs-panel);
+  border: 1px solid var(--dcs-rule);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--dcs-card-shadow);
+}
+
+[data-bs-theme="dark"] .dcs-standby {
+  border-color: rgba(61, 155, 255, 0.3);
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.06), 0 0 60px -18px rgba(19, 103, 210, 0.75);
+}
+
+.dcs-standby-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.25rem;
+  font-family: var(--dcs-mono);
+  font-size: 0.8125rem;
+  color: var(--dcs-muted);
+  background: var(--dcs-panel-2);
+  border-bottom: 1px solid var(--dcs-rule);
+
+  &::before {
+    content: "//";
+    color: var(--dcs-cyan);
+  }
+}
+
+.dcs-standby-state {
+  color: var(--lvl-insane);
+}
+
+.dcs-standby-dot {
+  margin-left: auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--lvl-medium);
+  box-shadow: 0 0 10px var(--lvl-medium);
+  animation: dcs-pulse 1.6s ease-in-out infinite;
+}
+
+.dcs-standby-dot {
+  background: var(--lvl-insane);
+  box-shadow: 0 0 10px var(--lvl-insane);
+}
+
+.is-counting {
+  .dcs-standby-state {
+    color: var(--lvl-medium);
+  }
+
+  .dcs-standby-dot {
+    background: var(--lvl-medium);
+    box-shadow: 0 0 10px var(--lvl-medium);
+  }
+}
+
+.dcs-standby [hidden] {
+  display: none !important;
+}
+
+.dcs-error-foot {
+  text-align: center;
+  font-family: var(--dcs-mono);
+  font-size: 0.8125rem;
+  color: var(--dcs-faint);
+}
+
+// long CTF names: keep the brand on one line on small screens
+.dcs-navbar .navbar-brand {
+  min-width: 0;
+
+  > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .dcs-navbar .navbar-brand {
+    max-width: calc(100% - 4rem);
+  }
+}
+
+.dcs-standby-body {
+  padding: 1.75rem 1.5rem 1.5rem;
+  text-align: center;
+}
+
+.dcs-standby-msg {
+  font-family: var(--dcs-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 0 0 1.5rem;
+}
+
+.dcs-countdown {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+
+  > div {
+    min-width: 5.25rem;
+    padding: 0.8rem 0.5rem 0.6rem;
+    border: 1px solid var(--dcs-rule);
+    border-radius: 8px;
+    background: var(--dcs-panel-2);
+  }
+
+  span {
+    display: block;
+    font-family: var(--dcs-mono);
+    font-size: 2.1rem;
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--dcs-blue-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  small {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    color: var(--dcs-muted);
+  }
+}
+
+[data-bs-theme="dark"] .dcs-countdown span {
+  color: #fff;
+  text-shadow: 0 0 14px rgba(61, 155, 255, 0.85), 0 0 30px rgba(34, 211, 238, 0.35);
+}
+
+.dcs-standby-when {
+  margin: 0;
+  color: var(--dcs-muted);
+  font-size: 0.9rem;
+
+  time {
+    color: var(--dcs-text);
+    font-weight: 500;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .dcs-countdown {
+    gap: 0.4rem;
+
+    > div {
+      min-width: 0;
+      flex: 1;
+    }
+
+    span {
+      font-size: 1.5rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dcs-standby-dot {
+    animation: none;
+  }
+}
+
+// ---------- Particle headers (assets/dcs/dcs-particles.js) ----------
+.dcs-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none; // pointer is forwarded from the header itself
+
+  canvas {
+    display: block;
+  }
+}
+
+// the node network replaces the static grid
+.jumbotron.dcs-has-particles::before {
+  display: none;
+}
+
+.jumbotron.dcs-has-particles .dcs-particles {
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 55%, rgba(0, 0, 0, 0.35) 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 55%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+// home hero: full-bleed network that fades out at the edges
+body > main {
+  overflow-x: clip;
+}
+
+.dcs-hero {
+  position: relative;
+
+  > :not(.dcs-particles) {
+    position: relative;
+    z-index: 1;
+  }
+
+  > .dcs-particles {
+    left: 50%;
+    right: auto;
+    width: 100vw;
+    transform: translateX(-50%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 75% at 50% 45%, #000 35%, transparent 100%);
+    mask-image: radial-gradient(ellipse 70% 75% at 50% 45%, #000 35%, transparent 100%);
+  }
+}
+
+// ---------- Hologram logo (home page) ----------
+// Markup lives in index-page.html. The symbol stays in brand blue; the
+// "hologram" comes from light: glow, scanlines, a sweeping light band and
+// depth slices, spinning on its vertical axis.
+.dcs-holo {
+  --holo-size: 170px;
+  --holo-glow: rgba(42, 140, 255, 0.75);
+  position: relative;
+  width: calc(var(--holo-size) * 1.6);
+  height: calc(var(--holo-size) + 16px);
+  margin: 0 auto 2rem;
+  perspective: 900px;
+}
+
+.dcs-holo-scene {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: calc(var(--holo-size) * 0.94);
+  height: var(--holo-size);
+  margin-left: calc(var(--holo-size) * -0.47);
+  transform-style: preserve-3d;
+  animation: dcs-holo-float 4.5s ease-in-out infinite;
+}
+
+.dcs-holo-spin {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: dcs-holo-spin 9s linear infinite;
+}
+
+// one face = the logo + depth slices behind it; back face is turned 180°
+.dcs-holo-face {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+
+  &--back {
+    transform: rotateY(180deg);
+  }
+}
+
+.dcs-holo-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  // hologram scanlines
+  -webkit-mask-image: repeating-linear-gradient(0deg, #000 0 2px, rgba(0, 0, 0, 0.5) 2px 3px);
+  mask-image: repeating-linear-gradient(0deg, #000 0 2px, rgba(0, 0, 0, 0.5) 2px 3px);
+  animation: dcs-holo-flicker 6s steps(1, end) infinite;
+
+  // soft glow: a blurred copy just behind the symbol (no mask, no drop-shadow)
+  &.is-glow {
+    -webkit-mask-image: none;
+    mask-image: none;
+    transform: translateZ(-1px) scale(1.04);
+    filter: blur(9px);
+    opacity: 0.45;
+    animation: none;
+  }
+
+  // depth slices: fainter copies stepped back in Z give the symbol thickness
+  &.is-slice {
+    animation: none;
+  }
+  &.is-slice.d1 {
+    transform: translateZ(-4px);
+    opacity: 0.45;
+  }
+  &.is-slice.d2 {
+    transform: translateZ(-8px);
+    opacity: 0.25;
+  }
+  &.is-slice.d3 {
+    transform: translateZ(-12px);
+    opacity: 0.12;
+  }
+}
+
+// bright band sweeping down through the symbol (clipped to the logo shape)
+.dcs-holo-sweep {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: linear-gradient(180deg, transparent 0%, transparent 40%, rgba(190, 225, 255, 0.85) 50%, transparent 60%, transparent 100%);
+  background-size: 100% 300%;
+  -webkit-mask-image: var(--dcs-holo-src);
+  mask-image: var(--dcs-holo-src);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  opacity: 0.7;
+  animation: dcs-holo-sweep 3.2s ease-in-out infinite;
+}
+
+// Same shield in both modes. On the dark background the stepped depth layers
+// need more opacity to read as clearly as they do on the light background,
+// otherwise the symbol looks flat when it turns edge-on.
+[data-bs-theme="dark"] .dcs-holo-layer.is-slice {
+  &.d1 {
+    opacity: 0.72;
+  }
+  &.d2 {
+    opacity: 0.48;
+  }
+  &.d3 {
+    opacity: 0.28;
+  }
+}
+
+.dcs-hero h1 .dcs-accent {
+  color: var(--dcs-blue-text);
+}
+
+[data-bs-theme="dark"] .dcs-hero h1 .dcs-accent {
+  color: #3d9bff;
+  text-shadow: 0 0 22px rgba(61, 155, 255, 0.55);
+}
+
+@keyframes dcs-holo-spin {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+@keyframes dcs-holo-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes dcs-holo-sweep {
+  0% {
+    background-position: 0 100%;
+  }
+  100% {
+    background-position: 0 0%;
+  }
+}
+
+@keyframes dcs-holo-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  41% {
+    opacity: 0.82;
+  }
+  42% {
+    opacity: 1;
+  }
+  77% {
+    opacity: 0.88;
+  }
+  78% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .dcs-holo {
+    --holo-size: 130px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dcs-holo-scene,
+  .dcs-holo-spin,
+  .dcs-holo-sweep,
+  .dcs-holo-layer {
+    animation: none !important;
+  }
+}
+
+// Lao script needs more line height than Latin to fit its vowels and tone marks
+:lang(lo),
+[lang="lo"] {
+  line-height: 1.8;
+}

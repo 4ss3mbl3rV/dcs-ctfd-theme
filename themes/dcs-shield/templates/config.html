@@ -1,0 +1,110 @@
+<form>
+  <h5 class="mb-3">DCS branding</h5>
+
+  <div class="form-group mb-3">
+    <label>Logo URL (light mode)<br>
+      <small class="form-text text-muted">Blue/colour DCS logo. Upload it in Admin → Pages → Files (or Config → Logo) and paste the file URL, e.g. <code>/files/abc123/dcs-logo.png</code>. Leave blank to use the CTF logo from Config.</small>
+    </label>
+    <input type="text" class="form-control" name="logo_light_url" placeholder="/files/.../dcs-logo-blue.png">
+  </div>
+
+  <div class="form-group mb-3">
+    <label>Logo URL (dark mode)<br>
+      <small class="form-text text-muted">White/light DCS logo variant shown when the dark theme is on.</small>
+    </label>
+    <input type="text" class="form-control" name="logo_dark_url" placeholder="/files/.../dcs-logo-white.png">
+  </div>
+
+  <div class="form-group mb-3">
+    <label>Page header tag<br>
+      <small class="form-text text-muted">Small label above every page title. Default: <code>DATA CYBER SHIELD // CTF</code></small>
+    </label>
+    <input type="text" class="form-control" name="hero_eyebrow" placeholder="DATA CYBER SHIELD // CTF">
+  </div>
+
+  <div class="form-group mb-3">
+    <label>Footer organisation</label>
+    <input type="text" class="form-control" name="footer_org" placeholder="Data Cyber Shield Co., Ltd.">
+  </div>
+
+  <div class="form-group mb-4">
+    <label>Footer slogan</label>
+    <input type="text" class="form-control" name="footer_slogan" placeholder="Your Security, Our Priority">
+  </div>
+
+  <div class="form-group mb-4">
+    <label>Console intro after login<br>
+      <small class="form-text text-muted">Short "initializing console" animation shown once after each login or registration.</small>
+    </label>
+    <select class="form-control custom-select" name="boot_intro">
+      <option value="on">On</option>
+      <option value="off">Off</option>
+    </select>
+  </div>
+
+  <div class="form-group mb-4">
+    <label>Header particles<br>
+      <small class="form-text text-muted">Animated node network behind page headers and the home-page hero.</small>
+    </label>
+    <select class="form-control custom-select" name="header_particles">
+      <option value="on">On</option>
+      <option value="off">Off</option>
+    </select>
+  </div>
+
+  <hr>
+  <h5 class="mb-3">Challenge board</h5>
+
+  <div class="form-group mb-3">
+    <label>Level bands<br>
+      <small class="form-text text-muted">Highest points for Easy, Medium and Hard, comma-separated. Anything above the last number is Insane. Default: <code>100,250,400</code>. A challenge tagged <code>easy</code>, <code>medium</code>, <code>hard</code> or <code>insane</code> uses its tag instead.</small>
+    </label>
+    <input type="text" class="form-control" name="level_bands" placeholder="100,250,400">
+  </div>
+
+  <div class="form-group">
+    <label>Challenge Window Size</label>
+    <select class="form-control custom-select" name="challenge_window_size">
+        <option value="sm">Small</option>
+        <option value="norm">Normal</option>
+        <option value="lg">Large</option>
+        <option value="xl">Extra Large</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>
+      Challenge Category Order Custom Function<br>
+      <small class="form-text text-muted">
+        Define a <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort#description" target="_blank">custom compareFn function for Array.sort()</a> 
+        used to sort the challenge categories
+      </small>
+    </label>
+    <textarea class="form-control text-monospace" name="challenge_category_order" rows="5"></textarea>
+  </div>
+
+  <div class="form-group">
+    <label>
+      Challenge Order Custom Function<br>
+      <small class="form-text text-muted">
+        Define a <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort#description" target="_blank">custom compareFn function for Array.sort()</a> 
+        used to sort the challenges within categories
+      </small>
+    </label>
+    <textarea class="form-control text-monospace" name="challenge_order" rows="5"></textarea>
+  </div>
+
+  <div>
+    <div class="form-check">
+      <input type="checkbox" class="form-check-input" id="use_builtin_code_highlighter" name="use_builtin_code_highlighter" checked>
+      <label class="form-check-label" for="use_builtin_code_highlighter">
+        Use Built-In Syntax Highlighter
+      </label>
+    </div>
+    <small class="form-text text-muted">
+      The built-in syntax highlighter is lightweight and fast but may not always correctly highlight all languages. You can disable the built-in highlighter in order to use your own.
+    </small>
+  </div>
+
+  <button type="submit" class="btn btn-primary float-right mt-4">Update</button>
+</form>

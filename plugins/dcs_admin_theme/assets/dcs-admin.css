@@ -1,0 +1,620 @@
+/* ==========================================================
+   DCS Admin Theme: Data Cyber Shield branding for the CTFd Admin Panel
+   Matches the "dcs-shield" front-end theme (light mode).
+   CTFd's admin panel is Bootstrap 4 and light-only.
+   ========================================================== */
+
+/* ---------- Fonts (bundled) ---------- */
+@font-face { font-family: "Space Grotesk"; font-weight: 600; font-display: swap; src: url("webfonts/space-grotesk-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 700; font-display: swap; src: url("webfonts/space-grotesk-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url("webfonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; font-display: swap; src: url("webfonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-display: swap; src: url("webfonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 700; font-display: swap; src: url("webfonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url("webfonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url("webfonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans Lao Looped"; font-weight: 400; font-display: swap; src: url("webfonts/noto-sans-lao-looped-lao-400-normal.woff2") format("woff2"); unicode-range: U+0E81-0EDF, U+200C-200D, U+25CC; }
+@font-face { font-family: "Noto Sans Lao Looped"; font-weight: 600; font-display: swap; src: url("webfonts/noto-sans-lao-looped-lao-600-normal.woff2") format("woff2"); unicode-range: U+0E81-0EDF, U+200C-200D, U+25CC; }
+
+/* Noto Sans Lao Looped is limited to Lao code points (unicode-range), so it is only
+   downloaded/used when Lao text appears; Latin text stays in the theme fonts. */
+
+/* ---------- Tokens ---------- */
+:root {
+  --dcs-blue: #1367d2;
+  --dcs-blue-hover: #0f56b0;
+  --dcs-blue-2: #2a8cff;
+  --dcs-cyan: #0a8fb0;
+  --dcs-soft: rgba(19, 103, 210, 0.07);
+  --dcs-bg: #f3f3f3;
+  --dcs-panel: #ffffff;
+  --dcs-panel-2: #f6f8fb;
+  --dcs-rule: #d6dde8;
+  --dcs-rule-soft: #e7ebf1;
+  --dcs-text: #142033;
+  --dcs-muted: #5b6b85;
+  --dcs-faint: #8793a2;
+  --dcs-display: "Space Grotesk", "Noto Sans Lao Looped", "IBM Plex Sans", sans-serif;
+  --dcs-sans: "IBM Plex Sans", "Noto Sans Lao Looped", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --dcs-mono: "IBM Plex Mono", "Noto Sans Lao Looped", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --dcs-nav-h: 3.5rem;
+}
+
+/* ---------- Base ---------- */
+html,
+body,
+.container {
+  font-family: var(--dcs-sans);
+}
+
+body {
+  background: var(--dcs-bg);
+  color: var(--dcs-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: var(--dcs-display);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--dcs-text);
+}
+
+a {
+  color: var(--dcs-blue);
+}
+
+a:hover {
+  color: var(--dcs-blue-hover);
+}
+
+code,
+pre,
+kbd,
+.text-monospace {
+  font-family: var(--dcs-mono);
+}
+
+::selection {
+  background: rgba(34, 199, 232, 0.28);
+}
+
+main {
+  padding-top: var(--dcs-nav-h);
+}
+
+/* ---------- Navbar: light glass, unfolding underline ---------- */
+nav.navbar.bg-dark {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid var(--dcs-rule);
+  min-height: var(--dcs-nav-h);
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+nav.navbar.bg-dark::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--dcs-blue-2) 25%, var(--dcs-cyan) 55%, transparent);
+  opacity: 0.75;
+}
+
+nav.navbar.bg-dark .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--dcs-display);
+  font-weight: 700;
+  color: var(--dcs-text);
+}
+
+nav.navbar .dcs-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--dcs-cyan);
+  box-shadow: 0 0 10px var(--dcs-cyan);
+  animation: dcs-pulse 2.4s ease-in-out infinite;
+}
+
+nav.navbar.bg-dark .navbar-nav .nav-link {
+  position: relative;
+  color: var(--dcs-muted);
+  font-weight: 500;
+  font-size: 0.92rem;
+  line-height: var(--dcs-nav-h);
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  transition: color 0.2s ease;
+}
+
+nav.navbar.bg-dark .navbar-nav .nav-link:hover,
+nav.navbar.bg-dark .navbar-nav .nav-link:focus,
+nav.navbar.bg-dark .navbar-nav .nav-link.active,
+nav.navbar.bg-dark .navbar-nav .show > .nav-link {
+  color: var(--dcs-text);
+}
+
+/* underline unfolds from the centre on hover, stays open on the active section */
+nav.navbar.bg-dark .navbar-nav .nav-link:not(.dropdown-toggle)::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--dcs-blue-2), var(--dcs-cyan));
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+nav.navbar.bg-dark .navbar-nav .nav-link:not(.dropdown-toggle):hover::after,
+nav.navbar.bg-dark .navbar-nav .nav-link:not(.dropdown-toggle):focus::after,
+nav.navbar.bg-dark .navbar-nav .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* dropdown toggles keep Bootstrap's caret (::after), so draw the line as a background */
+nav.navbar.bg-dark .navbar-nav .nav-link.dropdown-toggle {
+  background-image: linear-gradient(90deg, var(--dcs-blue-2), var(--dcs-cyan));
+  background-repeat: no-repeat;
+  background-position: 50% 100%;
+  background-size: 0% 2px;
+  transition: background-size 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.2s ease;
+}
+
+nav.navbar.bg-dark .navbar-nav .nav-link.dropdown-toggle:hover,
+nav.navbar.bg-dark .navbar-nav .nav-link.dropdown-toggle:focus,
+nav.navbar.bg-dark .navbar-nav .nav-link.dropdown-toggle.active,
+nav.navbar.bg-dark .navbar-nav .show > .nav-link.dropdown-toggle {
+  background-size: calc(100% - 1.5rem) 2px;
+}
+
+nav.navbar.bg-dark .navbar-toggler {
+  border-color: var(--dcs-rule);
+}
+
+nav.navbar.bg-dark .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(20,32,51,0.7)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+nav.navbar .dropdown-menu {
+  border: 1px solid var(--dcs-rule);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px -12px rgba(5, 12, 24, 0.35);
+  padding: 0.35rem;
+}
+
+nav.navbar .dropdown-item {
+  border-radius: 5px;
+  font-size: 0.9rem;
+  padding: 0.4rem 0.75rem;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background: var(--dcs-soft);
+  color: var(--dcs-text);
+}
+
+.dropdown-item.active,
+.dropdown-item:active {
+  background: var(--dcs-blue);
+  color: #fff;
+}
+
+@media (max-width: 767.98px) {
+  nav.navbar.bg-dark .navbar-nav .nav-link {
+    line-height: 2.5rem;
+  }
+
+  nav.navbar.bg-dark .navbar-nav .nav-link:not(.dropdown-toggle)::after {
+    left: 0;
+    right: auto;
+    top: 0.6rem;
+    bottom: 0.6rem;
+    width: 2px;
+    height: auto;
+    transform: scaleY(0);
+  }
+
+  nav.navbar.bg-dark .navbar-nav .nav-link:not(.dropdown-toggle):hover::after,
+  nav.navbar.bg-dark .navbar-nav .nav-link.active::after {
+    transform: scaleY(1);
+  }
+
+  nav.navbar.bg-dark .navbar-nav .nav-link.dropdown-toggle {
+    background-image: none;
+  }
+}
+
+@keyframes dcs-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+/* ---------- Page header (jumbotron) ---------- */
+.jumbotron {
+  position: relative;
+  overflow: hidden;
+  padding: 2.25rem 1rem 2rem;
+  margin-bottom: 2rem;
+  border-radius: 0;
+  color: #fff;
+  background: radial-gradient(600px 220px at 10% 0%, rgba(42, 140, 255, 0.55), transparent 70%),
+    radial-gradient(500px 200px at 95% 100%, rgba(15, 181, 214, 0.4), transparent 70%),
+    linear-gradient(120deg, #0a3f8a 0%, #1367d2 60%, #0d4fae 100%) !important;
+}
+
+.jumbotron::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: linear-gradient(90deg, #000 30%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 30%, transparent 100%);
+  pointer-events: none;
+}
+
+.jumbotron > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.jumbotron > .container::before {
+  content: "DATA CYBER SHIELD // ADMIN";
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--dcs-mono);
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  color: #bfe3ff;
+}
+
+.jumbotron h1,
+.jumbotron h2,
+.jumbotron h3,
+.jumbotron h4 {
+  color: #fff;
+}
+
+.jumbotron h1 {
+  font-weight: 700;
+}
+
+.jumbotron p,
+.jumbotron small,
+.jumbotron .text-muted,
+.jumbotron .text-secondary {
+  color: rgba(255, 255, 255, 0.82) !important;
+}
+
+.jumbotron a:not(.btn):not(.badge) {
+  color: #cfe9ff;
+}
+
+.jumbotron .btn-outline-secondary,
+.jumbotron .btn-outline-primary,
+.jumbotron .btn-outline-dark {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.jumbotron .btn-outline-secondary:hover,
+.jumbotron .btn-outline-primary:hover,
+.jumbotron .btn-outline-dark:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.jumbotron .fa-pen,
+.jumbotron .fa-trash-alt,
+.jumbotron .fa-envelope,
+.jumbotron .fa-times-circle,
+.jumbotron .fa-file-import,
+.jumbotron .fa-download,
+.jumbotron i.btn-fa {
+  color: #fff;
+}
+
+/* particle network (assets/dcs-particles.js) replaces the static grid */
+.dcs-particles {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.dcs-particles canvas {
+  display: block;
+}
+
+.jumbotron.dcs-has-particles::before {
+  display: none;
+}
+
+.jumbotron.dcs-has-particles .dcs-particles {
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 55%, rgba(0, 0, 0, 0.35) 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 55%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  border-radius: 6px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+
+.btn-primary,
+.btn-primary:not(:disabled):not(.disabled):active,
+.btn-primary:not(:disabled):not(.disabled).active {
+  background-color: var(--dcs-blue);
+  background-image: linear-gradient(135deg, #1367d2 0%, #2a8cff 100%);
+  border-color: transparent;
+  box-shadow: 0 6px 18px -8px rgba(19, 103, 210, 0.9);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-image: linear-gradient(135deg, #0f56b0 0%, #1367d2 100%);
+  border-color: transparent;
+}
+
+.btn-outline-primary {
+  color: var(--dcs-blue);
+  border-color: rgba(19, 103, 210, 0.4);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:not(:disabled):not(.disabled).active {
+  background: var(--dcs-blue);
+  border-color: var(--dcs-blue);
+  color: #fff;
+}
+
+.btn-outline-secondary {
+  color: var(--dcs-text);
+  border-color: var(--dcs-rule);
+}
+
+.btn-outline-secondary:hover {
+  background: var(--dcs-panel-2);
+  color: var(--dcs-text);
+  border-color: var(--dcs-faint);
+}
+
+.btn-info {
+  background-color: #2a7fb8 !important;
+  border-color: #2a7fb8 !important;
+}
+
+.btn-success {
+  background-color: #16a06a;
+  border-color: #16a06a;
+}
+
+.btn-danger {
+  background-color: #d03f3c;
+  border-color: #d03f3c;
+}
+
+/* ---------- Forms ---------- */
+.form-control,
+.custom-select {
+  border-color: var(--dcs-rule);
+  border-radius: 6px;
+  color: var(--dcs-text);
+}
+
+.form-control:focus,
+.custom-select:focus,
+.input-filled-valid {
+  background-color: #fff !important;
+  border-color: var(--dcs-cyan) !important;
+  box-shadow: 0 0 0 3px rgba(34, 199, 232, 0.2) !important;
+}
+
+label {
+  font-weight: 500;
+}
+
+.custom-control-input:checked ~ .custom-control-label::before {
+  background-color: var(--dcs-blue);
+  border-color: var(--dcs-blue);
+}
+
+/* ---------- Tabs / pills ---------- */
+.nav-tabs {
+  border-bottom-color: var(--dcs-rule);
+}
+
+.nav-tabs .nav-link {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--dcs-muted);
+  font-weight: 500;
+}
+
+.nav-tabs .nav-link:hover {
+  color: var(--dcs-text);
+  border-bottom-color: var(--dcs-rule);
+}
+
+.nav-tabs .nav-link.active,
+.nav-tabs .nav-item.show .nav-link {
+  color: var(--dcs-text);
+  background: transparent;
+  border-bottom-color: var(--dcs-cyan);
+}
+
+.nav-pills .nav-link {
+  color: var(--dcs-muted);
+  border-radius: 6px;
+}
+
+.nav-pills .nav-link:hover {
+  color: var(--dcs-text);
+  background: var(--dcs-soft);
+}
+
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link {
+  background: var(--dcs-blue);
+  color: #fff;
+}
+
+/* ---------- Tables ---------- */
+.table {
+  color: var(--dcs-text);
+  background: var(--dcs-panel);
+}
+
+.table thead th,
+.table thead td {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--dcs-muted);
+  border-bottom: 1px solid var(--dcs-rule);
+  background: var(--dcs-panel-2);
+}
+
+.table td,
+.table th {
+  border-top-color: var(--dcs-rule-soft);
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: rgba(19, 103, 210, 0.025);
+}
+
+.table-hover tbody tr:hover {
+  background-color: var(--dcs-soft);
+}
+
+/* ---------- Cards, lists, badges ---------- */
+.card {
+  border-color: var(--dcs-rule);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(16, 32, 64, 0.05), 0 6px 20px -12px rgba(16, 32, 64, 0.22);
+}
+
+.card-header {
+  background: var(--dcs-panel-2);
+  border-bottom-color: var(--dcs-rule);
+}
+
+.list-group-item {
+  border-color: var(--dcs-rule);
+}
+
+.list-group-item.active {
+  background: var(--dcs-blue);
+  border-color: var(--dcs-blue);
+}
+
+.badge-primary {
+  background: var(--dcs-blue);
+}
+
+.badge-info {
+  background: #2a7fb8;
+}
+
+.badge-secondary {
+  background: #e7ebf1;
+  color: var(--dcs-muted);
+}
+
+.text-primary {
+  color: var(--dcs-blue) !important;
+}
+
+.bg-primary {
+  background-color: var(--dcs-blue) !important;
+}
+
+.page-item.active .page-link {
+  background: var(--dcs-blue);
+  border-color: var(--dcs-blue);
+}
+
+.page-link {
+  color: var(--dcs-blue);
+  border-color: var(--dcs-rule);
+}
+
+/* ---------- Modals ---------- */
+.modal-content {
+  border: 1px solid var(--dcs-rule);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px -20px rgba(5, 12, 22, 0.45);
+}
+
+.modal-content::before {
+  content: "";
+  display: block;
+  height: 3px;
+  background: linear-gradient(90deg, var(--dcs-blue), var(--dcs-blue-2), var(--dcs-cyan));
+}
+
+.modal-header {
+  border-bottom-color: var(--dcs-rule);
+}
+
+.modal-footer {
+  border-top-color: var(--dcs-rule);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  border-top: 1px solid var(--dcs-rule);
+  font-size: 0.8125rem;
+}
+
+.footer a,
+.footer .text-muted {
+  color: var(--dcs-muted) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  nav.navbar .dcs-dot {
+    animation: none;
+  }
+
+  nav.navbar.bg-dark .navbar-nav .nav-link::after,
+  nav.navbar.bg-dark .navbar-nav .nav-link.dropdown-toggle {
+    transition: none;
+  }
+}
+
+:lang(lo),
+[lang="lo"] {
+  line-height: 1.8;
+}

@@ -1,0 +1,72 @@
+<!--
+  DCS CTF home page.
+  Paste into CTFd: Admin Panel → Pages → "index" (format: HTML) → Save.
+  Replace the values in [square brackets] before the event.
+-->
+<section class="dcs-hero">
+  <!-- Spinning hologram of the DCS symbol. To use another image, change the src on the
+       four <img> tags and the --dcs-holo-src URL (same file). -->
+  <div class="dcs-holo" role="img" aria-label="Data Cyber Shield"
+       style="--dcs-holo-src: url('/themes/dcs-shield/static/img/dcs-symbol.png')">
+    <div class="dcs-holo-scene">
+      <div class="dcs-holo-spin">
+        <div class="dcs-holo-face">
+          <img class="dcs-holo-layer is-glow" src="/themes/dcs-shield/static/img/dcs-symbol.png" alt="">
+          <img class="dcs-holo-layer" src="/themes/dcs-shield/static/img/dcs-symbol.png" alt="">
+          <img class="dcs-holo-layer is-slice d1" src="/themes/dcs-shield/static/img/dcs-symbol.png" alt="">
+          <img class="dcs-holo-layer is-slice d2" src="/themes/dcs-shield/static/img/dcs-symbol.png" alt="">
+          <img class="dcs-holo-layer is-slice d3" src="/themes/dcs-shield/static/img/dcs-symbol.png" alt="">
+          <div class="dcs-holo-sweep"></div>
+        </div>
+        <div class="dcs-holo-face dcs-holo-face--back">
+          <img class="dcs-holo-layer is-glow" src="/themes/dcs-shield/static/img/dcs-symbol.png" alt="">
+          <img class="dcs-holo-layer" src="/themes/dcs-shield/static/img/dcs-symbol.png" alt="">
+          <img class="dcs-holo-layer is-slice d1" src="/themes/dcs-shield/static/img/dcs-symbol.png" alt="">
+          <img class="dcs-holo-layer is-slice d2" src="/themes/dcs-shield/static/img/dcs-symbol.png" alt="">
+          <img class="dcs-holo-layer is-slice d3" src="/themes/dcs-shield/static/img/dcs-symbol.png" alt="">
+          <div class="dcs-holo-sweep"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h1>Welcome To Our <span class="dcs-accent">Training Platform</span></h1>
+  <p class="lead">
+    Challenges written by the DCS SOC and DFIR team, based on the work we do for clients:
+    alert triage, log analysis, forensics, web and Linux. Find the flag, submit it, score points.
+  </p>
+  <p lang="lo">
+    ການແຂ່ງຂັນ Capture The Flag ຈາກທີມ SOC ແລະ DFIR ຂອງ Data Cyber Shield.
+    ແກ້ໂຈດ, ຊອກຫາ flag ແລ້ວສົ່ງເພື່ອຮັບຄະແນນ.
+  </p>
+  <div class="dcs-hero-actions">
+    <a class="btn btn-primary" href="/challenges"><i class="fas fa-flag me-2"></i>Open challenges</a>
+    <a class="btn btn-outline-primary" href="/scoreboard"><i class="fas fa-trophy me-2"></i>View scoreboard</a>
+  </div>
+</section>
+
+<section class="dcs-brief">
+  <h2>Event details</h2>
+  <div class="dcs-brief-body">
+    <dl>
+      <dt>Starts</dt>
+      <dd>[Day, date, 09:00 (UTC+7)]</dd>
+      <dt>Ends</dt>
+      <dd>[Day, date, 17:00 (UTC+7)]</dd>
+      <dt>Format</dt>
+      <dd>Jeopardy, individual players</dd>
+      <dt>Flag format</dt>
+      <dd><code>DCS{...}</code></dd>
+      <dt>Support</dt>
+      <dd><a href="mailto:admin@datacybershield.com">admin@datacybershield.com</a></dd>
+    </dl>
+    <div class="dcs-brief-rules">
+      <h3>Rules</h3>
+      <ol>
+        <li>Don't attack the CTF platform or other players.</li>
+        <li>Don't share flags or solutions during the event.</li>
+        <li>One account per person.</li>
+      </ol>
+    </div>
+  </div>
+</section>

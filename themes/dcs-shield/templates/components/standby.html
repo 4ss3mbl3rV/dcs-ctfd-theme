@@ -1,0 +1,33 @@
+{#
+  DCS standby panel. Shown instead of a bare error when the event isn't open.
+  Expects `dcs_msgs` (list of strings). If the CTF start time is in the future,
+  dcs.js reveals the live countdown and switches the state to "Standby".
+#}
+{% set dcs_start = (Configs.start | int) if Configs.start else 0 %}
+<section class="dcs-standby" {% if dcs_start %}data-dcs-countdown="{{ dcs_start }}"{% endif %}>
+  <div class="dcs-standby-head">
+    <span>{% trans %}Event status{% endtrans %}</span>
+    <span class="dcs-standby-dot" aria-hidden="true"></span>
+    <span class="dcs-standby-state" data-dcs-state>{% trans %}Restricted{% endtrans %}</span>
+  </div>
+  <div class="dcs-standby-body">
+    {% for msg in dcs_msgs %}
+      <p class="dcs-standby-msg">{{ msg }}</p>
+    {% endfor %}
+
+    {% if dcs_start %}
+      <div class="dcs-countdown" data-dcs-when hidden>
+        <div><span data-part="d">--</span><small>{% trans %}days{% endtrans %}</small></div>
+        <div><span data-part="h">--</span><small>{% trans %}hours{% endtrans %}</small></div>
+        <div><span data-part="m">--</span><small>{% trans %}minutes{% endtrans %}</small></div>
+        <div><span data-part="s">--</span><small>{% trans %}seconds{% endtrans %}</small></div>
+      </div>
+      <p class="dcs-standby-when" data-dcs-when hidden>
+        {% trans %}Starts{% endtrans %} <time data-dcs-start-label></time>
+      </p>
+    {% endif %}
+    <p class="dcs-standby-when" data-dcs-idle>
+      {% trans %}Challenges will appear here as soon as the event opens.{% endtrans %}
+    </p>
+  </div>
+</section>

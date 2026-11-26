@@ -1,0 +1,96 @@
+// ==========================================================
+//  DCS Shield — CTFd theme (neon + console hybrid)
+//  Data Cyber Shield · brand blue #1367D2 · light #F3F3F3
+// ==========================================================
+@use "bootstrap/scss/bootstrap" as * with (
+  $primary: #1367d2,
+  $secondary: #5e6b7b,
+  $success: #2e9e6b,
+  $info: #3b7fc4,
+  $warning: #c98a12,
+  $danger: #c8423f,
+  $dark: #0f1722,
+  $light: #f3f3f3,
+
+  $body-bg: #f3f3f3,
+  $body-color: #18222f,
+  $body-secondary-bg: #e8ebef,
+  $body-tertiary-bg: #ffffff,
+  $border-color: #d3d9e1,
+
+  $body-bg-dark: #070d18,
+  $body-color-dark: #d5dee9,
+  $body-secondary-bg-dark: #0f1a2c,
+  $body-tertiary-bg-dark: #121c2a,
+  $border-color-dark: #24344b,
+  $body-secondary-color-dark: #8a9bb0,
+  $body-tertiary-color-dark: #66788f,
+  $primary-text-emphasis-dark: #6fa6ec,
+  $link-color-dark: #6fa6ec,
+  $link-hover-color-dark: #9cc2f3,
+
+  $link-color: #1367d2,
+  $font-family-sans-serif: ("IBM Plex Sans", "Noto Sans Lao Looped", system-ui, -apple-system, "Segoe UI", sans-serif),
+  $font-family-monospace: ("IBM Plex Mono", "Noto Sans Lao Looped", ui-monospace, SFMono-Regular, Menlo, monospace),
+  $headings-font-family: ("Space Grotesk", "Noto Sans Lao Looped", "IBM Plex Sans", sans-serif),
+  $headings-font-weight: 600,
+  $border-radius: 6px,
+  $border-radius-sm: 4px,
+  $border-radius-lg: 10px,
+  $enable-shadows: false,
+  $focus-ring-color: rgba(19, 103, 210, 0.35)
+);
+
+@use "includes/components/table";
+@use "includes/components/jumbotron";
+@use "includes/components/challenge";
+@use "includes/components/sticky-footer";
+@use "includes/components/graphs";
+
+@use "includes/utils/fonts";
+@use "includes/utils/opacity";
+@use "includes/utils/min-height";
+@use "includes/utils/cursors";
+@use "includes/utils/lolight";
+
+@use "includes/icons/award-icons";
+@use "includes/icons/flag-icons";
+
+@use "includes/dcs/brand";
+
+h1,
+h2 {
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+a {
+  text-decoration: none !important;
+}
+
+blockquote {
+  border-left: 4px solid $secondary;
+  padding-left: 15px;
+}
+
+input,
+select {
+  padding: 0.6rem !important;
+  height: auto !important;
+}
+
+.fa-spin.spinner {
+  text-align: center;
+  opacity: 0.5;
+}
+
+.badge-notification {
+  vertical-align: top;
+  margin-left: -1.5em;
+  font-size: 50%;
+}
+
+.form-select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3e%3cpath fill='%23343a40' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e");
+  background-size: 8px 10px;
+}

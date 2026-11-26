@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container pt-5">
+  {% set dcs_msgs = [error] if error else [] %}
+  {% include "components/standby.html" %}
+  <p class="dcs-error-foot">{% trans %}403 Forbidden{% endtrans %}</p>
+</div>
+{% endblock %}
