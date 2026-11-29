@@ -513,8 +513,52 @@ label {
   background-color: rgba(19, 103, 210, 0.025);
 }
 
-.table-hover tbody tr:hover {
-  background-color: var(--dcs-soft);
+/* CTFd's admin CSS greys every hovered row: tbody tr:hover { ... !important } */
+.table tbody tr:hover {
+  background-color: rgba(19, 103, 210, 0.06) !important; /* brand tint instead of grey */
+}
+
+/* Name links in tables (users, teams, scoreboard): CTFd's markup leaves a space
+   inside the <a>, so the hover underline ran past the name into the icon next
+   to it. inline-block drops that trailing space, so only the name is underlined. */
+.table td > a:not(.badge):not(.btn) {
+  display: inline-block;
+}
+
+/* badges that are links never get an underline */
+a.badge,
+a.badge:hover,
+a.badge:focus {
+  text-decoration: none;
+}
+
+/* "open website" icon after a user/team name: a light chip, not a filled box */
+.table td a.badge-info {
+  margin-left: 0.4rem;
+  padding: 0.22rem 0.36rem;
+  font-size: 0.68rem;
+  line-height: 1;
+  vertical-align: 0.12em;
+  color: var(--dcs-blue) !important;
+  background: var(--dcs-soft) !important; /* CTFd sets badge colours with !important */
+  border: 1px solid rgba(19, 103, 210, 0.22);
+  border-radius: 5px;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.table td a.badge-info:hover {
+  color: #fff !important;
+  background: var(--dcs-blue) !important;
+  border-color: var(--dcs-blue);
+}
+
+.table td a.badge-info:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(34, 199, 232, 0.25);
+}
+
+.table td a.badge-info .btn-fa {
+  color: inherit;
 }
 
 /* ---------- Cards, lists, badges ---------- */
