@@ -16,7 +16,7 @@ from CTFd.plugins import (
 
 ASSETS = "/plugins/dcs_admin_theme/assets/"
 # bump on every release so browsers fetch the new files instead of cached ones
-VERSION = "1.3.3"
+VERSION = "1.4.0"
 
 
 def load(app):
@@ -27,3 +27,5 @@ def load(app):
     register_admin_plugin_script(ASSETS + "vendor/particles.min.js" + v)
     register_admin_plugin_script(ASSETS + "dcs-particles.js" + v)
     register_admin_plugin_script(ASSETS + "dcs-admin.js" + v)
+    # Statistics page only: readable charts (loads vendor/echarts.min.js on demand)
+    register_admin_plugin_script(ASSETS + "dcs-stats.js" + v)

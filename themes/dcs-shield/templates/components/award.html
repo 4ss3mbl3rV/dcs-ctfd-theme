@@ -1,0 +1,36 @@
+{#
+  DCS award card (used on user and team profile pages). Expects `award`.
+  Hint unlocks are recorded by CTFd as awards in the "hints" category; their
+  value is the hint cost (0 or negative).
+#}
+{% set dcs_val = award.value or 0 %}
+{% set dcs_is_hint = (award.category or "") | lower in ["hint", "hints"] %}
+{% if award.icon %}
+  {% set dcs_icon = "award-icon award-" ~ award.icon %}
+{% elif dcs_is_hint %}
+  {% set dcs_icon = "fas fa-lightbulb" %}
+{% else %}
+  {% set dcs_icon = "fas fa-trophy" %}
+{% endif %}
+<div class="col-sm-6 col-lg-4">
+  <div class="dcs-award{% if dcs_is_hint %} is-hint{% endif %}{% if dcs_val > 0 %} is-plus{% elif dcs_val < 0 %} is-minus{% endif %}">
+    <span class="dcs-award-icon" aria-hidden="true"><i class="{{ dcs_icon }}"></i></span>
+    <div class="dcs-award-body">
+      <div class="dcs-award-top">
+        <strong class="dcs-award-name">{{ award.name }}</strong>
+        <span class="dcs-award-value">
+          {%- if dcs_val > 0 %}+{{ dcs_val }}{% elif dcs_val < 0 %}&minus;{{ dcs_val | abs }}{% else %}0{% endif %} {% trans %}pts{% endtrans -%}
+        </span>
+      </div>
+      {% if award.category %}
+        <span class="dcs-award-cat">{{ award.category }}</span>
+      {% endif %}
+      {% if award.description %}
+        <p class="dcs-award-desc">{{ award.description }}</p>
+      {% endif %}
+      {% if award.date %}
+        <span class="dcs-award-date" data-time="{{ award.date | isoformat }}"></span>
+      {% endif %}
+    </div>
+  </div>
+</div>

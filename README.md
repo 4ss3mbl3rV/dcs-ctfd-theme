@@ -55,7 +55,7 @@ Then run `docker compose up -d`.
 
 > **Don't use CTFd's "Theme Color" picker with this theme.** It writes a `<style id="theme-color">` snippet into **Theme Header** that forces one flat colour on the navbar and page headers. The theme ignores that snippet, so the picker has no effect. If you used it before, you can delete the snippet from Theme Header to keep things tidy.
 
-> **Browser cache:** the theme's own scripts and the admin plugin's files carry a version tag (`?v=1.3.2`), so browsers pick up new files after an update. If a page still looks wrong straight after updating, press Ctrl+F5 once.
+> **Browser cache:** the theme's own scripts and the admin plugin's files carry a version tag (`?v=1.4.1`), so browsers pick up new files after an update. If a page still looks wrong straight after updating, press Ctrl+F5 once.
 
 > **When you *update* the theme with a rebuilt version, flush CTFd's cache.** CTFd caches each theme's asset manifest. If you skip the flush, pages can load unstyled or return 404s for the new CSS/JS files. A first install doesn't need this.
 > - Docker (Redis): `docker compose exec cache redis-cli FLUSHALL`, then `docker compose restart ctfd`
